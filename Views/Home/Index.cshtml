@@ -1,0 +1,13 @@
+﻿@{
+    ViewData["Title"] = "Home Page";
+    ViewData["BodyClass"] = "calc-page";
+}
+
+<h1>Form parameters parsing demo</h1>
+
+<ul class="calc-links">
+    <li><a asp-controller="Home" asp-action="ManualSingle">Manual parsing in single action</a></li>
+    <li><a asp-controller="Home" asp-action="ManualSeparate">Manual parsing in separate actions</a></li>
+    <li><a asp-controller="Home" asp-action="ModelBindingParams">Model binding (parameters)</a></li>
+    <li><a asp-controller="Home" asp-action="ModelBindingSeparate">Model binding (separate model)</a></li>
+</ul>

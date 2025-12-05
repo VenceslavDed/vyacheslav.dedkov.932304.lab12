@@ -1,0 +1,29 @@
+@{
+    var controller = ViewContext.RouteData.Values["Controller"] as string;
+    var action = ViewContext.RouteData.Values["Action"] as string;
+    var title = ViewData["Title"];
+
+    ViewData["BodyClass"] = "calc-page";
+}
+
+<h1>@title</h1>
+
+@using (Html.BeginForm(action, controller, FormMethod.Post, new { @class = "calc-form" }))
+{
+    <div class="calc-field">
+        @Html.TextBox("firstValue", "", new { type = "number", @class = "form-control calc-input" })
+    </div>
+
+    <div class="calc-field">
+        @Html.DropDownList("operation",
+            new SelectList(new[] { "+", "-", "*", "/" }),
+            new { @class = "calc-select" })
+    </div>
+
+    <div class="calc-field">
+        @Html.TextBox("secondValue", "", new { type = "number", @class = "form-control calc-input" })
+    </div>
+
+
+    <input type="submit" value="Submit" class="btn btn-primary" />
+}
